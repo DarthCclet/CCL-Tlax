@@ -1,0 +1,240 @@
+.modal-compacto {
+    max-width: 95%;
+    margin: 1rem auto;
+}
+
+@media (min-width: 576px) {
+    .modal-compacto {
+        max-width: 500px;
+    }
+}
+
+@media (min-width: 768px) {
+    .modal-compacto {
+        max-width: 600px;
+    }
+}
+
+.modal-compacto .modal-content {
+    background-color: var(--color-surface, #ffffff);
+    border: 1px solid var(--color-border, #dee2e6);
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg, 0 8px 32px rgba(0, 0, 0, 0.1));
+    transition: all 0.3s ease;
+}
+
+.modal-compacto .modal-header {
+    background-color: var(--color-raised, #f8f9fa);
+    border-bottom: 1px solid var(--color-border, #dee2e6);
+    padding: 1rem 1.25rem;
+    border-radius: 12px 12px 0 0;
+    transition: all 0.3s ease;
+}
+
+.modal-compacto .modal-title {
+    color: var(--color-text, #212529);
+    font-weight: 600;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.modal-compacto .modal-title i {
+    color: var(--color-accent-gold, #ffd700);
+    font-size: 1.2rem;
+}
+
+.modal-compacto .btn-close {
+    transition: all 0.3s ease;
+}
+
+.modal-compacto .modal-body {
+    padding: 1rem;
+    background-color: var(--color-surface, #ffffff);
+    transition: background-color 0.3s ease;
+}
+
+.modal-compacto .modal-footer {
+    background-color: var(--color-raised, #f8f9fa);
+    border-top: 1px solid var(--color-border, #dee2e6);
+    padding: 0.75rem 1.25rem;
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    transition: all 0.3s ease;
+}
+
+.modal-compacto .modal-footer .btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.modal-compacto .modal-footer .btn i {
+    font-size: 0.9rem;
+}
+
+.pdf-viewer-wrapper {
+    width: 100%;
+    height: 400px;
+    background-color: var(--color-bg, #f8f9fa);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.pdf-content-wrapper {
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-bg, #ffffff);
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.pdf-content-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background-color: var(--color-bg, #ffffff);
+    transition: background-color 0.3s ease;
+}
+
+.pdf-loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: var(--color-accent-gold, #ffd700);
+    transition: color 0.3s ease;
+}
+
+.pdf-loader i {
+    font-size: 2rem;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 768px) {
+    .pdf-viewer-wrapper {
+        height: 350px;
+    }
+
+    .modal-compacto .modal-title {
+        font-size: 1rem;
+    }
+
+    .modal-compacto .modal-footer {
+        flex-direction: column;
+    }
+
+    .modal-compacto .modal-footer .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .pdf-viewer-wrapper {
+        height: 300px;
+    }
+
+    .modal-compacto .modal-header,
+    .modal-compacto .modal-footer {
+        padding: 0.75rem 1rem;
+    }
+
+    .modal-compacto .modal-body {
+        padding: 0.75rem;
+    }
+
+    .modal-compacto .modal-title {
+        font-size: 0.95rem;
+    }
+
+    .modal-compacto .modal-title i {
+        font-size: 1rem;
+    }
+}
+
+[data-theme="dark"] .modal-compacto .modal-content {
+    background-color: var(--color-surface, #1a1a1a);
+    border-color: var(--color-border, #333333);
+    box-shadow: var(--shadow-lg, 0 8px 32px rgba(0, 0, 0, 0.5));
+}
+
+[data-theme="dark"] .modal-compacto .modal-header {
+    background-color: var(--color-raised, #242424);
+    border-bottom-color: var(--color-border, #333333);
+}
+
+[data-theme="dark"] .modal-compacto .modal-title {
+    color: var(--color-text, #e8e8e8);
+}
+
+[data-theme="dark"] .modal-compacto .modal-body {
+    background-color: var(--color-surface, #1a1a1a);
+}
+
+[data-theme="dark"] .modal-compacto .modal-footer {
+    background-color: var(--color-raised, #242424);
+    border-top-color: var(--color-border, #333333);
+}
+
+[data-theme="dark"] .modal-compacto .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+[data-theme="dark"] .pdf-viewer-wrapper {
+    background-color: var(--color-bg, #0f0f0f);
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .pdf-content-wrapper,
+[data-theme="dark"] .pdf-content-wrapper iframe {
+    background-color: var(--color-bg, #0f0f0f);
+}
+
+[data-theme="dark"] .pdf-loader {
+    color: var(--color-accent-gold, #ffd700);
+}
+
+[data-theme="dark"] .modal-compacto .modal-footer .btn-secondary {
+    background-color: var(--color-raised, #242424);
+    border-color: var(--color-border, #333333);
+    color: var(--color-text, #e8e8e8);
+}
+
+[data-theme="dark"] .modal-compacto .modal-footer .btn-secondary:hover {
+    background-color: var(--color-border, #333333);
+    border-color: var(--color-border, #444444);
+}
+
+[data-theme="dark"] .modal-compacto .modal-footer .btn-primary {
+    background-color: var(--color-accent-turquoise, #2ec4b6);
+    border-color: var(--color-accent-turquoise, #2ec4b6);
+    color: #ffffff;
+}
+
+[data-theme="dark"] .modal-compacto .modal-footer .btn-primary:hover {
+    background-color: #26a89c;
+    border-color: #26a89c;
+}
